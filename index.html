@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wildland</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="world"></canvas>
+
+  <div id="topbar">
+    <div class="chips">
+      <div class="chip" id="clock">&nbsp;</div>
+      <div class="chip" id="total">&nbsp;</div>
+      <div class="chip" id="windchip" title="Which way the wind is blowing. Hunters move into it so prey can't smell them."><canvas id="vane" width="13" height="13"></canvas><span id="windtxt">&nbsp;</span></div>
+    </div>
+    <div class="btns">
+      <div class="seg">
+        <button id="play" title="Pause or resume">Pause</button>
+        <button id="spd" title="Change speed">2&times;</button>
+      </div>
+      <button id="findbtn" title="Find something cool to watch">Find&hellip;</button>
+      <button id="nbbtn" title="Animals, charts, evolution, food web and the log">Field<span class="lg"> notes</span></button>
+      <button data-panel="exp" title="Change something and see what happens"><span class="lg">Experiment</span><span class="sm">Test</span></button>
+      <div class="more">
+        <button id="morebtn" class="sq" title="Guide and new world" aria-haspopup="true">&middot;&middot;&middot;</button>
+        <div id="moremenu" hidden>
+          <button data-panel="guide">Guide</button>
+          <button id="newworld">New world</button>
+          <button id="exportbtn">Export data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="panel" hidden>
+    <header><h2 id="ptitle">Guide</h2><button id="pclose" class="sq" title="Close">&times;</button></header>
+    <nav id="ptabs" hidden>
+      <button data-panel="species">Animals</button>
+      <button data-panel="chart">Chart</button>
+      <button data-panel="evo">Evolution</button>
+      <button data-panel="web">Food web</button>
+      <button data-panel="log">Log</button>
+    </nav>
+    <div id="pbody">
+      <section data-p="guide">
+        <h2>Wildland</h2>
+        <ul class="notes">
+          <li>a valley up in the northern forest, 16 kinds of animals</li>
+          <li>nothing is scripted, every animal decides what to do by itself</li>
+          <li>lifespans, breeding seasons, diets etc all come from real field studies</li>
+          <li>so if the deer crash one winter something actually caused it, and you can usually go find out what</li>
+        </ul>
+
+        <h3>Moving around</h3>
+        <p>Drag to look around, and scroll or pinch to zoom. Tap an animal to open its card, then
+        hit <b>Follow</b> if you want the camera to stay on it. <b>Find</b> lists stuff that's
+        happening right now, like a hunt or a nest with chicks, and the arrows skip between them.
+        A red line between two animals means one is chasing the other.</p>
+        <div class="keyrow">
+          <span><i style="background:#6aa43c"></i>meadow</span>
+          <span><i style="background:#3a601e"></i>forest</span>
+          <span><i style="background:#3d74a8"></i>water</span>
+          <span><i style="background:#5f7a4a"></i>reeds</span>
+          <span><i style="background:#8d8679"></i>rock</span>
+        </div>
+
+        <h3>Time</h3>
+        <p>A day in the sim is a full 24 hours, but at 1&times; it only takes about two minutes.
+        You can speed it up to 1024&times; if you want to watch years go by. The year starts on
+        January 1st and everything breeds when it would in real life. Wolves and foxes mate in late
+        winter, bears in June, and deer and moose in the fall.</p>
+
+        <h3>How big it is</h3>
+        <p>Each tile is 25 m, so the whole valley is only a few km across. That's about the size of
+        one wolf pack's territory, which is why there's only one pack. I drew the animals way
+        bigger than they really are and slowed them down, otherwise you couldn't see what they're
+        doing.</p>
+
+        <h3>Hares</h3>
+        <p>Snowshoe hares boom and crash about every 10 years, so sometimes there's a few hundred
+        and sometimes there's thousands. Every single one is on the map and you can click on any of
+        them. They turn white in winter though, so good luck finding them.</p>
+
+        <h3>Animal cards</h3>
+        <p>The card shows how hungry, thirsty and tired the animal is, how old it is, its family,
+        and a little body map of where it's hurt. Red means bleeding and purple is bruises or
+        broken bones.</p>
+
+        <h3>Charts and experiments</h3>
+        <p><b>Chart</b> graphs every population, and if you click a peak or a dip it tells you what
+        caused it. <b>Experiment</b> runs two copies of the valley at once. One is left alone and the
+        other gets a change (more snow, fewer wolves, a hunting season) and then it tells you if
+        the difference is real or just luck.</p>
+
+        <p class="note">It's still a model, not real research. Most of the numbers came from Animal
+        Diversity Web, wildlife agencies, the US National Park Service and the Kluane snowshoe hare
+        studies in the Yukon.</p>
+      </section>
+      <section data-p="species" hidden>
+        <div id="speclist"></div>
+        <p class="note">These are the numbers each animal runs on.</p>
+      </section>
+      <section data-p="chart" hidden>
+        <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <span class="note" style="margin:0">Log scale, one dot per day. Tap a name to hide it.</span>
+          <button id="chartexpand" class="expand" title="Open the full analysis view">Expand &#x2197;</button>
+        </div>
+        <div id="graphhost"></div>
+        <div class="legend" id="legend"></div>
+        <p class="note">Hover to see the numbers. Click a &#9650; or &#9660; to see what caused that peak or dip.</p>
+      </section>
+      <section data-p="web" hidden>
+        <canvas id="web" class="chart" width="960" height="1020"></canvas>
+        <p class="note">Arrows point from the food to whatever eats it. The thicker and redder an arrow
+        is, the more kills there have been lately. Dashed ones mean scavenging off carcasses.</p>
+      </section>
+      <section data-p="evo" hidden>
+        <button id="evoexp" class="wide">Expand: trends, selection and genetic health</button>
+        <div class="evopick" id="evopick"></div>
+        <p class="note" id="evohead"></p>
+        <div class="evogrid" id="evogrid"></div>
+        <p class="note">Each chart is one trait that gets passed down, averaged over the whole species. The
+        dashed line is where it started and the band is the spread of the animals alive that day. A
+        trait only moves if the animals at one end of it have more babies than the rest.</p>
+      </section>
+      <section data-p="exp" hidden>
+        <div id="expbox"></div>
+      </section>
+      <section data-p="family" hidden>
+        <div id="famtree"></div>
+      </section>
+      <section data-p="log" hidden>
+        <ul class="feed" id="feed"></ul>
+        <p class="note">Newest at the top. <b>d</b> is the day. Tap one to jump to where it happened.</p>
+      </section>
+    </div>
+  </aside>
+
+  <div id="fcycle" hidden><button id="fcprev" aria-label="Previous">&lsaquo;</button><span class="fcmid"><b id="fcname"></b><span id="fcn"></span></span><button id="fcnext" aria-label="Next">&rsaquo;</button><button id="fcx" aria-label="Stop">&times;</button></div>
+  <div id="finder" hidden>
+    <form id="fsearch" autocomplete="off"><input id="fid" type="text" placeholder="Tag or number, like Wf-1234" aria-label="Animal tag or number"><button type="submit" id="fgo">Go</button></form>
+    <div class="fhd">Go to an animal</div>
+    <div id="flist"></div>
+    <label class="ftog"><input type="checkbox" id="tiesbox"> Show family and pack lines</label>
+  </div>
+
+  <div id="lab" hidden>
+    <header><div id="labhead"></div><button id="labclose" class="sq" title="Close (Esc)">&times;</button></header>
+    <div id="labbody"><div id="labside"></div><div id="labmain"></div></div>
+  </div>
+  <div id="mini"><div id="zoomctl"><button id="zin" class="sq" title="Zoom in">+</button><button id="zout" class="sq" title="Zoom out">&minus;</button></div><canvas id="minimap"></canvas></div>
+  <div id="inspect" hidden></div>
+  <div class="hint" id="hint">Drag to look around. Tap an animal to follow it</div>
+</div>
+<script src="sim.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

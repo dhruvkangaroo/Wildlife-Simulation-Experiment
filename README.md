@@ -1,17 +1,6 @@
-# Wildlife Simulation
+# Wildland
 
-A predator-prey sim of a small valley in the northern forest. There are 16 kinds of animals and every one of them makes its own decisions. 
-- 16 kinds of animals each with their own behavior
-- Various features:
-    - Experiments 
-    - Genes & Family Trees (diploid with 4 chromosone pairs)
-    - Every animal has an energy store with a basal cost per tick, plus gut capacity and digestion time, thirst and stamina 
-    - Lynx predation follows a Holling Type II functional response
-    - 6 traits with 12 genes each, plus recessive lethal genes and neutral marker genes
-    - Stats are a paired t-test, Hedges' g, Holm correction and 95% CIs
-    
-- Agent-based 
-
+A predator-prey sim of a small valley in the northern forest. There are 16 kinds of animals and every one of them makes its own decisions. Nothing is scripted.
 
 ## Running it
 
