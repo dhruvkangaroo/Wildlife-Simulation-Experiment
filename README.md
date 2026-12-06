@@ -1,6 +1,6 @@
 # Wildland
 
-A predator-prey sim of a small valley in the northern forest. There are 16 kinds of animals and every one of them makes its own decisions. Nothing is scripted.
+A cool predator-prey simulation. Got bored and was wondering about evolution and ecosystems so decided to work on this. 
 
 ## Running it
 
