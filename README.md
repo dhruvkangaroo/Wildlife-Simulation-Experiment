@@ -1,5 +1,7 @@
 # Wildland
 
+**Play it here:** https://dhruvkangaroo.github.io/Wildlife-Simulation-Experiment/
+
 A cool predator-prey simulation. Got bored and was wondering about evolution and ecosystems so decided to work on this. 
 
 ## Running it
